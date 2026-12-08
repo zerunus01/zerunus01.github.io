@@ -15,10 +15,14 @@
   --on-panel: #f3f4f7;
   --on-panel-2: #b4bbcb;
 
-  /* 앱마다 쓰는 강조색 — 머리글의 낱말과 카드가 같은 값을 쓴다 */
+  /* 앱마다 쓰는 강조색. 큰 글자(머리글의 낱말)는 앞의 셋을 쓰고,
+     작은 글자(카드의 분류·상태 칩)는 흰 바탕과 칩 바탕에서 4.5:1을 넘는 -ink를 쓴다. */
   --eat: #d9530e;
   --sleep: #4150b5;
   --move: #17895a;
+  --eat-ink: #a63e09;
+  --sleep-ink: #4150b5;
+  --move-ink: #0f6f47;
 
   --shadow-card: 0 1px 2px rgba(15, 21, 40, 0.05), 0 16px 36px -18px rgba(15, 21, 40, 0.22);
   --shadow-tile: 0 2px 4px rgba(15, 21, 40, 0.1), 0 26px 44px -18px rgba(15, 21, 40, 0.42);
@@ -44,6 +48,9 @@
     --eat: #ff9550;
     --sleep: #f2cb78;
     --move: #4fd69a;
+    --eat-ink: #ff9550;
+    --sleep-ink: #f2cb78;
+    --move-ink: #4fd69a;
 
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
     --shadow-tile: 0 2px 4px rgba(0, 0, 0, 0.4), 0 26px 44px -18px rgba(0, 0, 0, 0.8);
@@ -368,6 +375,13 @@ a {
   font-size: 0.97rem;
 }
 
+.app__note {
+  margin: 10px 0 0;
+  color: var(--ink-3);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -387,8 +401,14 @@ a {
 }
 
 .chips .is-status {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent);
+}
+
+/* color-mix를 모르는 브라우저에서는 위의 기본 칩 바탕이 그대로 남는다 */
+@supports (background: color-mix(in srgb, red 14%, transparent)) {
+  .chips .is-status {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
 }
 
 .app__links {
@@ -411,15 +431,15 @@ a {
 }
 
 .app--eat {
-  --accent: var(--eat);
+  --accent: var(--eat-ink);
 }
 
 .app--sleep {
-  --accent: var(--sleep);
+  --accent: var(--sleep-ink);
 }
 
 .app--move {
-  --accent: var(--move);
+  --accent: var(--move-ink);
 }
 
 /* ── 원칙 ─────────────────────────────────────────── */
@@ -483,6 +503,11 @@ a {
   border-color: var(--on-panel);
   background: var(--on-panel);
   color: var(--panel);
+}
+
+/* 기본 초점 색은 어두운 패널 위에서 잘 보이지 않는다 */
+.contact .button:focus-visible {
+  outline-color: var(--on-panel);
 }
 
 /* ── 바닥 ─────────────────────────────────────────── */
