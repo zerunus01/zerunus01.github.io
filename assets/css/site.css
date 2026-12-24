@@ -15,12 +15,10 @@
   --on-panel: #f3f4f7;
   --on-panel-2: #b4bbcb;
 
-  /* 앱마다 쓰는 강조색. 큰 글자(머리글의 낱말)는 앞의 셋을 쓰고,
+  /* 앱마다 쓰는 강조색. 큰 글자(머리글의 낱말)는 앞의 둘을 쓰고,
      작은 글자(카드의 분류·상태 칩)는 흰 바탕과 칩 바탕에서 4.5:1을 넘는 -ink를 쓴다. */
-  --eat: #d9530e;
   --sleep: #4150b5;
   --move: #17895a;
-  --eat-ink: #a63e09;
   --sleep-ink: #4150b5;
   --move-ink: #0f6f47;
 
@@ -45,10 +43,8 @@
     --on-panel: #eceef6;
     --on-panel-2: #a6aec1;
 
-    --eat: #ff9550;
     --sleep: #f2cb78;
     --move: #4fd69a;
-    --eat-ink: #ff9550;
     --sleep-ink: #f2cb78;
     --move-ink: #4fd69a;
 
@@ -186,10 +182,6 @@ a {
   letter-spacing: -0.04em;
 }
 
-.hero h1 .eat {
-  color: var(--eat);
-}
-
 .hero h1 .sleep {
   color: var(--sleep);
 }
@@ -237,7 +229,7 @@ a {
   color: var(--ink);
 }
 
-/* 아이콘 세 장을 비스듬히 겹친 묶음 */
+/* 아이콘 두 장을 비스듬히 겹친 묶음 */
 .stack {
   position: relative;
   width: min(100%, 400px);
@@ -247,27 +239,21 @@ a {
 
 .stack img {
   position: absolute;
-  width: 42%;
+  width: 50%;
   border-radius: 24%;
   box-shadow: var(--shadow-tile);
 }
 
 .stack img:nth-child(1) {
-  left: 4%;
-  top: 2%;
-  transform: rotate(-9deg);
+  left: 5%;
+  top: 5%;
+  transform: rotate(-8deg);
 }
 
 .stack img:nth-child(2) {
-  right: 3%;
-  top: 22%;
-  transform: rotate(7deg);
-}
-
-.stack img:nth-child(3) {
-  left: 22%;
-  bottom: 0;
-  transform: rotate(-3deg);
+  right: 5%;
+  bottom: 5%;
+  transform: rotate(6deg);
 }
 
 /* ── 구역 공통 ────────────────────────────────────── */
@@ -298,7 +284,7 @@ a {
 
 .apps {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: clamp(16px, 2.4vw, 24px);
   margin: 0;
   padding: 0;
@@ -411,6 +397,11 @@ a {
   }
 }
 
+.app__get {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
 .app__links {
   display: flex;
   flex-wrap: wrap;
@@ -428,10 +419,6 @@ a {
 
 .app__links a:hover {
   color: var(--ink);
-}
-
-.app--eat {
-  --accent: var(--eat-ink);
 }
 
 .app--sleep {
