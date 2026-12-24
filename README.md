@@ -9,6 +9,7 @@
 - `404.html` — 없는 주소로 들어왔을 때.
 - `assets/css/site.css` — 스타일. 색은 맨 위 `:root`와 어두운 화면용 블록 두 곳에 있다.
 - `assets/img/` — 앱마다 `이름-feature.webp`(1024×500)와 `이름-icon.webp`(288×288).
+- 로고 — `index.html` 머리의 `<svg>`(글자 "zerunus")와 `assets/favicon.svg`(그 가운데 "z"). 회사 로고 원본(`zerunus.jpeg`)과 같은 모양을 벡터로 옮긴 것이다: Noto Sans KR Black, 자간 -47/1000em. 글꼴 파일은 쓰지 않고 윤곽만 넣었다.
 - `.nojekyll` — Jekyll 변환을 건너뛰게 한다.
 
 외부 글꼴·스크립트·분석 도구를 쓰지 않는다. 더하지 않는다.

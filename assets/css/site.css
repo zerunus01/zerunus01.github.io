@@ -124,19 +124,16 @@ a {
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
-  text-decoration: none;
+  flex: none;
+  padding-block: 7px;
 }
 
+/* 로고는 글자색을 따라가 어두운 화면에서는 밝게 보인다 */
 .brand svg {
-  width: 36px;
-  height: 36px;
-  flex: none;
+  display: block;
+  width: auto;
+  height: 22px;
+  fill: currentColor;
 }
 
 .site-nav {
